@@ -32,7 +32,7 @@ foreach ( array( 1, 2, 3 ) as $n ) {
 					<h1 class="reveal" style="--d:0s">Every Local Ground.<br>Every <span class="text-orange">Big Dream.</span></h1>
 					<p class="hero__sub reveal" style="--d:.12s">Built for Tamil Nadu’s village, school, college, and club players—score live offline and build a verified pro profile.</p>
 					<div class="hero__cta reveal" style="--d:.24s">
-						<a class="btn btn--accent btn--lg" href="<?php echo $app; ?>">Download CricPlayer</a>
+						<a class="btn btn--accent btn--lg" href="<?php echo $app; ?>">Download CricPlayer <span class="store-icons" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M16.4 12.6c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.8-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.200.8 1.100 1.700 2.300 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.800zM14.200 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.600 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.300z"/></svg><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 3.400v17.200c0 .4.400.6.800.4l15-8.600c.3-.2.300-.6 0-.8l-15-8.600c-.4-.2-.8 0-.8.400z"/></svg></span></a>
 						<a class="link-ghost" href="#modules">Explore Features <span aria-hidden="true">↓</span></a>
 					</div>
 				</div>
@@ -69,11 +69,11 @@ foreach ( array( 1, 2, 3 ) as $n ) {
 	</div>
 
 	<div class="hero__strip">
-		<ul class="container strip__list">
+		<div class="container"><ul class="strip__list">
 			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg></span><div><strong>Offline Ready</strong><span>Live Scoring</span></div></li>
 			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.500 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>100% Free</strong><span>Player Profiles</span></div></li>
 			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 22s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.500" fill="currentColor"/></svg></span><div><strong>All TN &amp; India</strong><span>Public Discovery</span></div></li>
-		</ul>
+		</ul></div>
 	</div>
 </section>
 

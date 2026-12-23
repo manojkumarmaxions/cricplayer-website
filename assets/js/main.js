@@ -19,7 +19,7 @@
 			if (e.key === 'Escape') setMenu(false);
 		});
 		window.addEventListener('resize', function () {
-			if (window.innerWidth > 860) setMenu(false);
+			if (window.innerWidth > 991) setMenu(false);
 		});
 	}
 

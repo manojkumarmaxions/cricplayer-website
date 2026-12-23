@@ -136,6 +136,11 @@ function cricplayer_icon( $name ) {
 	$icons = array(
 		'phone'     => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 		'mobile'    => '<rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="9.5" y="5.5" width="5" height="1.6" rx=".8" fill="currentColor"/>',
+		'home'      => '<path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.500h4.500v-5h3v5H18V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'info'      => '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.500" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.600" r="1.100" fill="currentColor"/>',
+		'chart'     => '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+		'download'  => '<path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+		'user'      => '<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4.200 3.600-6.500 8-6.500s8 2.300 8 6.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 		'trophy'    => '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'facebook'  => '<path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.7 1.8-1.7h1.5V3.4S15.5 3.2 14.3 3.2c-2.6 0-4.3 1.6-4.3 4.4v2.2H7.3V13H10v8h3.5z" fill="currentColor"/>',
 		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>',
@@ -152,38 +157,52 @@ function cricplayer_icon( $name ) {
  */
 function cricplayer_primary_menu_fallback() {
 	$items = array(
-		array( 'Home', home_url( '/' ), is_front_page(), '' ),
-		array( 'About', home_url( '/about/' ), is_page( 'about' ), '' ),
+		array( 'Home', home_url( '/' ), is_front_page(), 'menu-home' ),
+		array( 'About', home_url( '/about/' ), is_page( 'about' ), 'menu-about' ),
 		array( 'Live Score', home_url( '/live-score/' ), is_page( 'live-score' ), 'menu-live' ),
 		array( 'Create Tournaments', home_url( '/create-tournaments/' ), is_page( 'create-tournaments' ), 'menu-trophy' ),
-		array( 'Contact', home_url( '/contact/' ), is_page( 'contact' ), '' ),
+		array( 'Contact', home_url( '/contact/' ), is_page( 'contact' ), 'menu-contact' ),
 	);
 	echo '<ul class="nav__list">';
 	foreach ( $items as $it ) {
-		$cls  = trim( 'menu-item ' . $it[3] . ( $it[2] ? ' current-menu-item' : '' ) );
+		$cls  = 'menu-item ' . $it[3] . ( $it[2] ? ' current-menu-item' : '' );
 		$aria = $it[2] ? ' aria-current="page"' : '';
-		$html = esc_html( $it[0] );
-		if ( 'menu-live' === $it[3] ) {
-			$html .= '<span class="live-badge"><i></i>LIVE</span>';
-		} elseif ( 'menu-trophy' === $it[3] ) {
-			$html = cricplayer_icon( 'trophy' ) . $html;
-		}
-		echo '<li class="' . esc_attr( $cls ) . '"><a href="' . esc_url( $it[1] ) . '"' . $aria . '>' . $html . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<li class="' . esc_attr( $cls ) . '"><a href="' . esc_url( $it[1] ) . '"' . $aria . '>' . cricplayer_nav_item_html( $it[0], $it[3] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '</ul>';
 }
 
 /**
- * In Appearance → Menus, add CSS classes "menu-live" / "menu-trophy" to get the LIVE badge / trophy icon.
+ * Icon-above-label markup for a primary menu item.
  */
-function cricplayer_menu_item_title( $title, $item ) {
-	$classes = (array) $item->classes;
-	if ( in_array( 'menu-live', $classes, true ) ) {
-		$title .= '<span class="live-badge"><i></i>LIVE</span>';
+function cricplayer_nav_item_html( $label, $kind ) {
+	$map  = array(
+		'menu-home'    => 'home',
+		'menu-about'   => 'info',
+		'menu-live'    => 'chart',
+		'menu-trophy'  => 'trophy',
+		'menu-contact' => 'phone',
+	);
+	$icon = cricplayer_icon( $map[ $kind ] );
+	if ( 'menu-live' === $kind ) {
+		$icon .= '<span class="live-badge"><i></i>LIVE</span>';
 	}
-	if ( in_array( 'menu-trophy', $classes, true ) ) {
-		$title = cricplayer_icon( 'trophy' ) . $title;
+	return '<span class="nav__icon">' . $icon . '</span><span class="nav__label">' . esc_html( $label ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/**
+ * In Appearance → Menus, add a CSS class to each item to get its icon:
+ * menu-home, menu-about, menu-live (adds LIVE badge), menu-trophy, menu-contact.
+ */
+function cricplayer_menu_item_title( $title, $item, $args = null ) {
+	if ( $args && isset( $args->theme_location ) && 'primary' !== $args->theme_location ) {
+		return $title;
+	}
+	foreach ( array( 'menu-home', 'menu-about', 'menu-live', 'menu-trophy', 'menu-contact' ) as $kind ) {
+		if ( in_array( $kind, (array) $item->classes, true ) ) {
+			return cricplayer_nav_item_html( wp_strip_all_tags( $title ), $kind );
+		}
 	}
 	return $title;
 }
-add_filter( 'nav_menu_item_title', 'cricplayer_menu_item_title', 10, 2 );
+add_filter( 'nav_menu_item_title', 'cricplayer_menu_item_title', 10, 3 );
