@@ -93,4 +93,64 @@
 			}
 		});
 	});
+
+	/* Hero carousel (crossfade, 5.5s auto-advance driven by the active dot's CSS progress animation) */
+	var hero = document.querySelector('[data-hero]');
+	if (hero) {
+		var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
+		var dots = Array.prototype.slice.call(hero.querySelectorAll('.dot'));
+		var photos = Array.prototype.slice.call(hero.querySelectorAll('.hero__photo'));
+		var current = 0;
+
+		function go(n) {
+			n = (n + slides.length) % slides.length;
+			if (n === current) return;
+			slides.forEach(function (s, i) {
+				var on = i === n;
+				s.classList.toggle('is-active', on);
+				s.setAttribute('aria-hidden', on ? 'false' : 'true');
+				s.querySelectorAll('a').forEach(function (a) {
+					if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
+				});
+			});
+			dots.forEach(function (d, i) {
+				d.classList.toggle('is-active', i === n);
+				d.setAttribute('aria-selected', i === n ? 'true' : 'false');
+			});
+			photos.forEach(function (p, i) { p.classList.toggle('is-active', i === n); });
+			current = n;
+		}
+
+		dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+
+		if (reduceMotion) {
+			hero.classList.add('no-autoplay');
+		} else {
+			dots.forEach(function (d) {
+				d.firstElementChild.addEventListener('animationend', function (e) {
+					if (e.animationName === 'heroprogress') go(current + 1);
+				});
+			});
+		}
+
+		function pause(on) { hero.classList.toggle('is-paused', on); }
+		hero.addEventListener('mouseenter', function () { pause(true); });
+		hero.addEventListener('mouseleave', function () { pause(false); });
+		hero.addEventListener('focusin', function () { pause(true); });
+		hero.addEventListener('focusout', function () { pause(false); });
+		document.addEventListener('visibilitychange', function () { pause(document.hidden); });
+
+		hero.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowLeft') go(current - 1);
+			else if (e.key === 'ArrowRight') go(current + 1);
+		});
+
+		var sx = 0, sy = 0;
+		hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+		hero.addEventListener('touchend', function (e) {
+			var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+			if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+		}, { passive: true });
+	}
 })();

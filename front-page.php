@@ -7,46 +7,73 @@
 get_header();
 
 $signup = esc_url( cricplayer_signup_url() );
-$hero_img = get_template_directory() . '/assets/images/hero-bg.jpg';
 ?>
 
-<!-- 1. HERO -->
-<section class="hero" id="top"<?php echo file_exists( $hero_img ) ? ' style="background-image:linear-gradient(135deg,rgba(0,27,75,.92),rgba(8,117,232,.85)),url(' . esc_url( cricplayer_img( 'hero-bg.jpg' ) ) . ');background-size:cover"' : ''; ?>>
-	<div class="container hero__grid">
-		<div class="hero__copy">
-			<span class="pill">🏏 Play • Score • Manage</span>
-			<h1>Every Local Player Deserves a <span class="grad-text">Pro Profile.</span></h1>
-			<p class="hero__sub">Build a verified cricket profile, score live matches even <strong>offline</strong>, and get discovered across <strong>Tamil Nadu &amp; India</strong> — from village grounds to district leagues.</p>
-			<div class="hero__cta">
-				<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>">Create Free Profile</a>
-				<a class="btn btn--outline btn--lg" href="#modules">Explore Modules</a>
-			</div>
-			<ul class="hero__points">
-				<li>✔ Works offline</li>
-				<li>✔ Verified stats</li>
-				<li>✔ Free for players</li>
-			</ul>
-		</div>
+<!-- 1. HERO CAROUSEL (cinematic) -->
+<?php
+$tour       = esc_url( home_url( '/create-tournaments/' ) );
+$app        = esc_url( cricplayer_app_url() );
+$photos = array();
+foreach ( array( 1, 2, 3 ) as $n ) {
+	$file = file_exists( get_template_directory() . "/assets/images/hero-bg-{$n}.jpg" ) ? "hero-bg-{$n}.jpg" : ( file_exists( get_template_directory() . '/assets/images/hero-bg-1.jpg' ) ? 'hero-bg-1.jpg' : '' );
+	$photos[] = $file ? ' style="background-image:url(' . esc_url( cricplayer_img( $file ) ) . ')"' : '';
+}
+?>
+<section class="hero" id="top" data-hero aria-roledescription="carousel" aria-label="CricPlayer highlights">
+	<?php foreach ( $photos as $i => $style ) : // phpcs:ignore ?>
+		<div class="hero__photo<?php echo 0 === $i ? ' is-active' : ''; ?>" aria-hidden="true"<?php echo $style; // phpcs:ignore ?>></div>
+	<?php endforeach; ?>
 
-		<div class="hero__visual" aria-label="Sample player profile card">
-			<div class="player-card">
-				<div class="player-card__top">
-					<div class="avatar" aria-hidden="true">AS</div>
-					<div>
-						<h3>Arjun S <span class="badge-verified" title="Verified">✔ Verified</span></h3>
-						<p>Batter • Right-hand bat</p>
+	<div class="container hero__slider">
+		<div class="hero__slides">
+
+			<div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+				<div class="hero__copy">
+					<h1 class="reveal" style="--d:0s">Every Local Ground.<br>Every <span class="text-orange">Big Dream.</span></h1>
+					<p class="hero__sub reveal" style="--d:.12s">Built for Tamil Nadu’s village, school, college, and club players—score live offline and build a verified pro profile.</p>
+					<div class="hero__cta reveal" style="--d:.24s">
+						<a class="btn btn--accent btn--lg" href="<?php echo $app; ?>">Download CricPlayer</a>
+						<a class="link-ghost" href="#modules">Explore Features <span aria-hidden="true">↓</span></a>
 					</div>
 				</div>
-				<div class="stat-grid">
-					<div class="stat"><strong>350</strong><span>Matches</span></div>
-					<div class="stat"><strong>4,746</strong><span>Runs</span></div>
-					<div class="stat"><strong>135.83</strong><span>Strike Rate</span></div>
-				</div>
-				<div class="bar"><span style="width:78%"></span></div>
-				<p class="player-card__foot">Form index <b>78%</b> · Last 10 innings</p>
 			</div>
-			<div class="float-chip float-chip--live"><i></i> Live • Offline Ready</div>
+
+			<div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+				<div class="hero__copy">
+					<h1 class="reveal" style="--d:0s">Score Every Ball. Even <span class="text-orange">Without Network.</span></h1>
+					<p class="hero__sub reveal" style="--d:.12s">Live ball-by-ball scoring for local tournaments that auto-syncs the moment you reconnect.</p>
+					<div class="hero__cta reveal" style="--d:.24s">
+						<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>" tabindex="-1">Start Live Scoring <span aria-hidden="true">→</span></a>
+						<a class="link-ghost" href="#modules" tabindex="-1">See How It Works</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+				<div class="hero__copy">
+					<h1 class="reveal" style="--d:0s">Run Local Leagues <span class="text-orange">Like a Pro.</span></h1>
+					<p class="hero__sub reveal" style="--d:.12s">Manage team rosters, jersey numbers, U18 consent, fees, and public points tables effortlessly.</p>
+					<div class="hero__cta reveal" style="--d:.24s">
+						<a class="btn btn--accent btn--lg" href="<?php echo $tour; ?>" tabindex="-1">Create Tournament <span aria-hidden="true">→</span></a>
+						<a class="link-ghost" href="#modules" tabindex="-1">View Features</a>
+					</div>
+				</div>
+			</div>
 		</div>
+	</div>
+
+	<div class="hero__controls" role="tablist" aria-label="Choose slide">
+		<button type="button" class="dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Every local ground"><i></i></button>
+		<button type="button" class="dot" role="tab" aria-selected="false" aria-label="Slide 2: Offline live scoring"><i></i></button>
+		<button type="button" class="dot" role="tab" aria-selected="false" aria-label="Slide 3: Tournaments and clubs"><i></i></button>
+	</div>
+
+	<div class="hero__strip">
+		<ul class="container strip__list">
+			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg></span><div><strong>Offline Ready</strong><span>Live Scoring</span></div></li>
+			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.500 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>100% Free</strong><span>Player Profiles</span></div></li>
+			<li><span class="strip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 22s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.500" fill="currentColor"/></svg></span><div><strong>All TN &amp; India</strong><span>Public Discovery</span></div></li>
+		</ul>
 	</div>
 </section>
 
