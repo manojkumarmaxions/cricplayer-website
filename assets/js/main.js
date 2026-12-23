@@ -167,4 +167,68 @@
 			if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
 		}, { passive: true });
 	}
+
+	/* Contact form: client-side validation + inline success (falls back to normal POST without JS) */
+	var cform = document.querySelector('[data-contact-form]');
+	if (cform) {
+		var rules = {
+			cp_name: function (v) { return v.trim().length >= 2 || 'Please enter your full name.'; },
+			cp_phone: function (v) { return /^\+?[\d\s\-()]{7,16}$/.test(v.trim()) || 'Please enter a valid phone number.'; },
+			cp_email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address.'; },
+			cp_message: function (v) { return v.trim().length >= 10 || 'Please tell us a little more (at least 10 characters).'; }
+		};
+		function check(input) {
+			var rule = rules[input.name];
+			if (!rule) return true;
+			var res = rule(input.value);
+			var field = input.closest('.field');
+			var msg = field.querySelector('.field__err');
+			var ok = res === true;
+			field.classList.toggle('has-error', !ok);
+			input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+			if (msg) msg.textContent = ok ? '' : res;
+			return ok;
+		}
+		Object.keys(rules).forEach(function (n) {
+			var el = cform.elements[n];
+			el.addEventListener('blur', function () { check(el); });
+			el.addEventListener('input', function () { if (el.closest('.field').classList.contains('has-error')) check(el); });
+		});
+		var okBox = document.querySelector('[data-form-ok]');
+		var errBox = document.querySelector('[data-form-err]');
+		cform.addEventListener('submit', function (e) {
+			var valid = true, first = null;
+			Object.keys(rules).forEach(function (n) {
+				var el = cform.elements[n];
+				if (!check(el)) { valid = false; if (!first) first = el; }
+			});
+			if (!valid) { e.preventDefault(); if (first) first.focus(); return; }
+			if (!window.fetch || !window.FormData) return; /* plain POST fallback */
+			e.preventDefault();
+			var btn = cform.querySelector('.send-btn');
+			btn.disabled = true;
+			if (okBox) okBox.hidden = true;
+			if (errBox) errBox.hidden = true;
+			fetch(cform.action, {
+				method: 'POST',
+				body: new FormData(cform),
+				headers: { 'X-Requested-With': 'XMLHttpRequest' },
+				credentials: 'same-origin'
+			}).then(function (r) {
+				return r.json().catch(function () { return { success: r.ok, message: '' }; });
+			}).then(function (d) {
+				btn.disabled = false;
+				if (d && d.success) {
+					cform.reset();
+					if (okBox) { okBox.hidden = false; okBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+				} else if (errBox) {
+					errBox.textContent = (d && d.message) || 'Sorry, something went wrong. Please try again or WhatsApp us.';
+					errBox.hidden = false;
+				}
+			}).catch(function () {
+				btn.disabled = false;
+				if (errBox) { errBox.textContent = 'Network error. Please try again or WhatsApp us.'; errBox.hidden = false; }
+			});
+		});
+	}
 })();

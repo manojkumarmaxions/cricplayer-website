@@ -134,6 +134,12 @@ function cricplayer_app_url() {
  */
 function cricplayer_icon( $name ) {
 	$icons = array(
+		'chat' => '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.500 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'whatsapp' => '<path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.200z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.300 8.500c0 3.300 2.900 6.200 6.200 6.200l1-1.400-2-1-.9.800c-.9-.4-1.900-1.400-2.300-2.300l.8-.9-1-2z" fill="currentColor"/>',
+		'shieldcheck' => '<path d="M12 3l7 3v5.500c0 4.500-3 8-7 9.500-4-1.500-7-5-7-9.500V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2.200 2.200L15.500 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'chevron' => '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'chevdown' => '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'arrow' => '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'edit' => '<path d="M4 20l1-4L16.5 4.5a2.100 2.100 0 0 1 3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'signal' => '<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5.500a9.500 9.500 0 0 0 0 13M19 5.500a9.500 9.500 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'grid' => '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -242,3 +248,50 @@ function cricplayer_store_badge( $store ) {
 	$big   = $apple ? 'App Store' : 'Google Play';
 	return '<a class="store-btn store-btn--' . esc_attr( $store ) . '" href="' . esc_url( cricplayer_app_url() ) . '" aria-label="' . esc_attr( $small . ' ' . $big ) . '">' . $icon . '<span><small>' . esc_html( $small ) . '</small><strong>' . esc_html( $big ) . '</strong></span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
+
+/**
+ * Contact form handler (admin-post.php). Works with or without JavaScript.
+ * Recipient can be changed with the 'cricplayer_contact_to' filter.
+ */
+function cricplayer_handle_contact() {
+	$ajax = isset( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && 'XMLHttpRequest' === $_SERVER['HTTP_X_REQUESTED_WITH'];
+	$back = remove_query_arg( 'enquiry', wp_get_referer() ? wp_get_referer() : home_url( '/contact/' ) );
+
+	$finish = function ( $ok, $message ) use ( $ajax, $back ) {
+		if ( $ajax ) {
+			wp_send_json( array( 'success' => $ok, 'message' => $message ), $ok ? 200 : 400 );
+		}
+		wp_safe_redirect( add_query_arg( 'enquiry', $ok ? 'sent' : 'error', $back ) . '#enquiry' );
+		exit;
+	};
+
+	$nonce = isset( $_POST['_cp_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_cp_nonce'] ) ) : '';
+	if ( ! wp_verify_nonce( $nonce, 'cricplayer_contact' ) ) {
+		$finish( false, __( 'Your session expired. Please refresh the page and try again.', 'cricplayer' ) );
+	}
+	if ( ! empty( $_POST['website'] ) ) { // Honeypot: pretend success.
+		$finish( true, __( 'Thank you! We will get back to you shortly.', 'cricplayer' ) );
+	}
+
+	$name    = isset( $_POST['cp_name'] ) ? sanitize_text_field( wp_unslash( $_POST['cp_name'] ) ) : '';
+	$phone   = isset( $_POST['cp_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['cp_phone'] ) ) : '';
+	$email   = isset( $_POST['cp_email'] ) ? sanitize_email( wp_unslash( $_POST['cp_email'] ) ) : '';
+	$type    = isset( $_POST['cp_type'] ) ? sanitize_text_field( wp_unslash( $_POST['cp_type'] ) ) : '';
+	$message = isset( $_POST['cp_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['cp_message'] ) ) : '';
+
+	if ( strlen( $name ) < 2 || strlen( $phone ) < 7 || ! is_email( $email ) || strlen( $message ) < 10 ) {
+		$finish( false, __( 'Please fill in all required fields correctly.', 'cricplayer' ) );
+	}
+
+	$to      = apply_filters( 'cricplayer_contact_to', 'info@cricplayer.in' );
+	$subject = sprintf( '[CricPlayer] %s from %s', $type ? $type : 'Enquiry', $name );
+	$body    = "Name: $name\nPhone: $phone\nEmail: $email\nType: $type\n\nMessage:\n$message\n";
+	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
+
+	if ( wp_mail( $to, $subject, $body, $headers ) ) {
+		$finish( true, __( 'Thank you! Your enquiry has been sent. We will get back to you shortly.', 'cricplayer' ) );
+	}
+	$finish( false, __( 'Sorry, we could not send your enquiry right now. Please WhatsApp or call us instead.', 'cricplayer' ) );
+}
+add_action( 'admin_post_nopriv_cricplayer_contact', 'cricplayer_handle_contact' );
+add_action( 'admin_post_cricplayer_contact', 'cricplayer_handle_contact' );
