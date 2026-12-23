@@ -83,14 +83,14 @@ function cricplayer_logo( $variant = 'light' ) {
 		return;
 	}
 
-	$file = 'logo-' . $variant . '.svg';
-	$path = get_template_directory() . '/assets/images/' . $file;
-	echo '<a class="brand" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . '">';
-	if ( file_exists( $path ) ) {
-		echo '<img src="' . esc_url( cricplayer_img( $file ) ) . '" alt="' . esc_attr__( 'CricPlayer', 'cricplayer' ) . '" width="190" height="46">';
+	$mark = 'logo-mark.png';
+	echo '<a class="brand brand--' . esc_attr( $variant ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . '">';
+	if ( file_exists( get_template_directory() . '/assets/images/' . $mark ) ) {
+		echo '<img src="' . esc_url( cricplayer_img( $mark ) ) . '" alt="" width="36" height="44" decoding="async">';
 	} else {
-		echo '<span class="brand__mark" aria-hidden="true">C</span><span class="brand__text">Cric<b>Player</b></span>';
+		echo '<span class="brand__mark" aria-hidden="true">C</span>';
 	}
+	echo '<span class="brand__text"><span class="brand__name">Cric<b>Player</b></span><small>Play • Score • Manage</small></span>';
 	echo '</a>';
 }
 

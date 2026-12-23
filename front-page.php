@@ -40,7 +40,7 @@ foreach ( array( 1, 2, 3 ) as $n ) {
 
 			<div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
 				<div class="hero__copy">
-					<h1 class="reveal" style="--d:0s">Score Every Ball. Even <span class="text-orange">Without Network.</span></h1>
+					<h1 class="reveal" style="--d:0s">Score Every Ball.<br>Even <span class="text-orange">Without Network.</span></h1>
 					<p class="hero__sub reveal" style="--d:.12s">Live ball-by-ball scoring for local tournaments that auto-syncs the moment you reconnect.</p>
 					<div class="hero__cta reveal" style="--d:.24s">
 						<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>" tabindex="-1">Start Live Scoring <span aria-hidden="true">→</span></a>
@@ -51,7 +51,7 @@ foreach ( array( 1, 2, 3 ) as $n ) {
 
 			<div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
 				<div class="hero__copy">
-					<h1 class="reveal" style="--d:0s">Run Local Leagues <span class="text-orange">Like a Pro.</span></h1>
+					<h1 class="reveal" style="--d:0s">Run Local Leagues<br><span class="text-orange">Like a Pro.</span></h1>
 					<p class="hero__sub reveal" style="--d:.12s">Manage team rosters, jersey numbers, U18 consent, fees, and public points tables effortlessly.</p>
 					<div class="hero__cta reveal" style="--d:.24s">
 						<a class="btn btn--accent btn--lg" href="<?php echo $tour; ?>" tabindex="-1">Create Tournament <span aria-hidden="true">→</span></a>
