@@ -80,187 +80,150 @@ foreach ( array( 1, 2, 3 ) as $n ) {
 <!-- 2. WHO IT'S FOR -->
 <section class="section" id="audience">
 	<div class="container">
-		<header class="section__head">
+		<header class="section__head sr">
 			<span class="eyebrow">Who It’s For</span>
-			<h2>One platform for every level of cricket</h2>
-			<p>Whether you play, coach, umpire or run a tournament — CricPlayer fits your ground.</p>
+			<h2>Built for Every Stakeholder in Grassroots Cricket.</h2>
 		</header>
-		<div class="cards cards--4">
-			<article class="card">
-				<div class="card__icon">🏏</div>
-				<h3>Players &amp; Officials</h3>
-				<p>Career stats, achievements and a shareable profile. Umpires and scorers get their own verified records.</p>
+		<div class="stake-grid" data-stagger>
+			<article class="stake-card sr">
+				<div class="stake-card__icon"><?php echo cricplayer_icon( 'bat' ); // phpcs:ignore ?></div>
+				<h3>Players</h3>
+				<p>Build your verified digital profile, track career stats, and share your performance history.</p>
 			</article>
-			<article class="card">
-				<div class="card__icon">🛡️</div>
-				<h3>Clubs</h3>
-				<p>Manage rosters, collect fees, and handle U18 guardian consent — all in one place.</p>
+			<article class="stake-card sr">
+				<div class="stake-card__icon"><?php echo cricplayer_icon( 'timer' ); // phpcs:ignore ?></div>
+				<h3>Scorers</h3>
+				<p>Professional ball-by-ball scoring, works 100% offline with instant auto-sync.</p>
 			</article>
-			<article class="card">
-				<div class="card__icon">🏫</div>
-				<h3>Schools</h3>
-				<p>Run inter-house and inter-school fixtures and spot young talent early.</p>
+			<article class="stake-card sr">
+				<div class="stake-card__icon"><?php echo cricplayer_icon( 'users' ); // phpcs:ignore ?></div>
+				<h3>Teams &amp; Clubs</h3>
+				<p>Manage squad rosters, jersey numbers, match fees, and track team performance.</p>
 			</article>
-			<article class="card">
-				<div class="card__icon">🎓</div>
-				<h3>Colleges</h3>
-				<p>Organise inter-college tournaments with team lists, scorecards and rankings.</p>
+			<article class="stake-card sr">
+				<div class="stake-card__icon"><?php echo cricplayer_icon( 'clipboard' ); // phpcs:ignore ?></div>
+				<h3>Organizers</h3>
+				<p>Run tournaments, generate automatic brackets, points tables, and share public schedules.</p>
 			</article>
 		</div>
 	</div>
 </section>
 
-<!-- 3. CORE MODULES (TABS) -->
-<section class="section section--alt" id="modules">
+<!-- 3. POWERFUL MODULES -->
+<section class="section section--slate" id="modules">
 	<div class="container">
-		<header class="section__head">
-			<span class="eyebrow">Core Modules</span>
-			<h2>Everything you need, in one app</h2>
+		<header class="section__head sr">
+			<span class="eyebrow">Powerful Modules</span>
+			<h2>Everything You Need to Run Local Cricket.</h2>
 		</header>
 
-		<div class="tabs" data-tabs>
-			<div class="tabs__nav" role="tablist" aria-label="Core modules">
-				<button class="tab is-active" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Batting &amp; Bowling Stats</button>
-				<button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Live Scoring</button>
-				<button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Umpire Module</button>
-				<button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Club Teams &amp; Rosters</button>
-				<button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">Tournaments</button>
-			</div>
+		<div class="mod-tabs sr" data-modtabs role="group" aria-label="Preview a module">
+			<span class="mod-tabs__ind" aria-hidden="true"></span>
+			<button type="button" class="mod-tab is-active" data-focus="live" aria-pressed="true">Live Scoring</button>
+			<button type="button" class="mod-tab" data-focus="profiles" aria-pressed="false">Player Profiles</button>
+			<button type="button" class="mod-tab" data-focus="tournaments" aria-pressed="false">Tournaments</button>
+			<button type="button" class="mod-tab" data-focus="team" aria-pressed="false">Team Management</button>
+		</div>
 
-			<div class="tabs__panels">
-				<div class="panel is-active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-					<div class="panel__text">
-						<h3>Batting &amp; Bowling Stats</h3>
-						<p>Every ball you play updates your career automatically — averages, strike rate, economy, milestones and form trends.</p>
-						<ul class="ticks"><li>Auto-calculated career &amp; season stats</li><li>Wagon wheel &amp; form graphs</li><li>Verified by official scorers</li></ul>
-					</div>
-					<div class="panel__demo">
-						<table class="mini-table">
-							<thead><tr><th>Format</th><th>Inns</th><th>Runs</th><th>Avg</th><th>SR</th></tr></thead>
-							<tbody>
-								<tr><td>T20</td><td>180</td><td>2,810</td><td>24.2</td><td>141.3</td></tr>
-								<tr><td>ODI</td><td>120</td><td>1,936</td><td>21.5</td><td>128.0</td></tr>
-							</tbody>
-						</table>
+		<div class="showcase" data-showcase data-focus="live" data-stagger>
+			<!-- Live scorecard -->
+			<article class="pv-card sr" data-card="live">
+				<div class="pv-head"><span class="live-tag"><i></i>LIVE</span><span class="sync-chip"><?php echo cricplayer_icon( 'wifi' ); // phpcs:ignore ?>Synced Offline</span></div>
+				<div class="team-line"><span class="crest">SS</span>Salem Spartans <span class="score-big">142/3<small>(16.4 ov)</small></span></div>
+				<div class="team-line"><span class="crest crest--b">TT</span>Trichy Titans</div>
+				<div class="pv-sub">Batsmen</div>
+				<div class="bat-line"><span>Arjun S</span><span>56* <small>(32)</small></span></div>
+				<div class="bat-line"><span>Karthik R</span><span>18* <small>(12)</small></span></div>
+				<div class="pv-sub">Recent Balls</div>
+				<div class="balls-row"><span class="ball">1</span><span class="ball ball--four">4</span><span class="ball ball--w">W</span><span class="ball ball--six">6</span><span class="ball ball--six">2</span><span class="ball">0</span></div>
+			</article>
+
+			<!-- Player profile -->
+			<article class="pv-card sr" data-card="profiles team">
+				<div class="pf-top">
+					<div class="pf-avatar">AS<span class="tick"><?php echo cricplayer_icon( 'check' ); // phpcs:ignore ?></span></div>
+					<div>
+						<div class="pf-name">Arjun S <span class="chip-verified"><?php echo cricplayer_icon( 'check' ); // phpcs:ignore ?>Verified</span></div>
+						<p class="pf-meta">Batter • Right-hand bat</p>
+						<p class="pf-meta"><span class="crest">CS</span>Chennai Strikers XI</p>
 					</div>
 				</div>
-
-				<div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-					<div class="panel__text">
-						<h3>Live Scoring <span class="tag tag--green">Offline Ready</span></h3>
-						<p>Score ball-by-ball with no signal. Data is stored on the device and syncs the moment you're back online.</p>
-						<ul class="ticks"><li>Works with zero connectivity</li><li>Auto-sync &amp; conflict-safe</li><li>Public live scorecard link</li></ul>
-					</div>
-					<div class="panel__demo">
-						<div class="scoreboard">
-							<div class="scoreboard__row"><b>Chennai Strikers</b><span>142/4 <small>(16.2)</small></span></div>
-							<div class="scoreboard__row"><b>Madurai Kings</b><span>Yet to bat</span></div>
-							<div class="balls"><i>1</i><i>4</i><i>0</i><i class="w">W</i><i>6</i><i>2</i></div>
-						</div>
-					</div>
+				<div class="stat4">
+					<div><strong>350</strong><span>Matches</span></div>
+					<div><strong>4,746</strong><span>Runs</span></div>
+					<div><strong>39.55</strong><span>Avg</span></div>
+					<div><strong>135.83</strong><span>SR</span></div>
 				</div>
+				<div class="fi-row"><span>Form Index</span><b>88%</b></div>
+				<div class="fi-bar"><span style="--fill:88%"></span></div>
+			</article>
 
-				<div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-					<div class="panel__text">
-						<h3>Umpire Module</h3>
-						<p>Dedicated tools for umpires — match assignments, decisions log, reports and a verified officiating record.</p>
-						<ul class="ticks"><li>Match assignments &amp; availability</li><li>Digital match reports</li><li>Officiating history profile</li></ul>
-					</div>
-					<div class="panel__demo">
-						<div class="list-demo">
-							<div><b>Umpire R. Kumar</b><span class="tag tag--green">Level 2</span></div>
-							<div>Matches officiated <b>128</b></div>
-							<div>Next: District League · Sat 7:00 AM</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
-					<div class="panel__text">
-						<h3>Club Teams &amp; Rosters</h3>
-						<p>Create teams, invite players, track fees and capture guardian consent for under-18 players.</p>
-						<ul class="ticks"><li>Roster &amp; squad selection</li><li>U18 guardian consent</li><li>Fee tracking &amp; reminders</li></ul>
-					</div>
-					<div class="panel__demo">
-						<div class="list-demo">
-							<div><b>Salem Warriors CC</b><span class="tag">24 players</span></div>
-							<div>U18 consent <b>22 / 24</b></div>
-							<div>Fees collected <b>₹ 48,000</b></div>
-						</div>
-					</div>
-				</div>
-
-				<div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
-					<div class="panel__text">
-						<h3>Tournament Management</h3>
-						<p>Create leagues and knockouts, auto-generate fixtures, publish points tables and leaderboards.</p>
-						<ul class="ticks"><li>Fixtures &amp; groups in minutes</li><li>Live points table</li><li>Orange cap &amp; purple cap boards</li></ul>
-					</div>
-					<div class="panel__demo">
-						<table class="mini-table">
-							<thead><tr><th>Team</th><th>P</th><th>W</th><th>Pts</th></tr></thead>
-							<tbody>
-								<tr><td>Chennai Strikers</td><td>6</td><td>5</td><td>10</td></tr>
-								<tr><td>Madurai Kings</td><td>6</td><td>4</td><td>8</td></tr>
-								<tr><td>Salem Warriors</td><td>6</td><td>3</td><td>6</td></tr>
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
+			<!-- Points table -->
+			<article class="pv-card sr" data-card="tournaments team">
+				<h3 class="pv-title">Tournament Points Table</h3>
+				<table class="pts">
+					<thead><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>NRR</th><th>Pts</th></tr></thead>
+					<tbody>
+						<tr><td>1<span class="crest">CS</span></td><td>6</td><td>5</td><td>1</td><td>+0.812</td><td>10</td></tr>
+						<tr><td>2<span class="crest crest--b">MK</span></td><td>6</td><td>4</td><td>2</td><td>+0.456</td><td>8</td></tr>
+						<tr><td>3<span class="crest crest--g">SS</span></td><td>6</td><td>3</td><td>3</td><td>-0.120</td><td>6</td></tr>
+						<tr><td>4<span class="crest crest--p">TT</span></td><td>6</td><td>2</td><td>4</td><td>-0.338</td><td>4</td></tr>
+					</tbody>
+				</table>
+			</article>
 		</div>
 	</div>
 </section>
 
-<!-- 4. PUBLIC DISCOVERY -->
+<!-- 4. DISCOVER & CONNECT -->
 <section class="section" id="discover">
 	<div class="container">
-		<header class="section__head">
-			<span class="eyebrow">Public Discovery</span>
-			<h2>Find any player, anywhere</h2>
-			<p>Anyone can search — no login required. Scouts, coaches and fans find talent by name, place or institution.</p>
+		<header class="section__head sr">
+			<span class="eyebrow">Discover &amp; Connect</span>
+			<h2>Explore Tamil Nadu's Grassroots Talent.</h2>
 		</header>
 
-		<div class="search-demo">
-			<form class="search-demo__bar" onsubmit="return false;" role="search" aria-label="Player search preview">
-				<input type="text" placeholder="Search player name…" aria-label="Player name" value="Arjun">
-				<button type="button" class="btn btn--accent">Search</button>
-			</form>
-			<div class="chips" role="group" aria-label="Search by">
-				<button type="button" class="chip is-active">Name</button>
-				<button type="button" class="chip">District</button>
-				<button type="button" class="chip">Village</button>
-				<button type="button" class="chip">School</button>
-				<button type="button" class="chip">College</button>
-			</div>
+		<form class="search-bar sr" role="search" onsubmit="return false;">
+			<?php echo cricplayer_icon( 'search' ); // phpcs:ignore ?>
+			<input type="search" placeholder="Search players, teams, or tournaments in Tamil Nadu..." aria-label="Search players, teams, or tournaments">
+		</form>
+		<div class="city-pills sr" role="group" aria-label="Quick city filter">
+			<button type="button" class="city-pill">Chennai</button>
+			<button type="button" class="city-pill">Madurai</button>
+			<button type="button" class="city-pill">Coimbatore</button>
+			<button type="button" class="city-pill">Trichy</button>
+		</div>
 
-			<div class="results">
-				<div class="result">
-					<div class="avatar avatar--sm">AS</div>
-					<div class="result__info"><b>Arjun S</b> <span class="badge-verified">✔</span><small>Batter · Coimbatore · 4,746 runs</small></div>
-					<a href="<?php echo $signup; ?>" class="link">View →</a>
-				</div>
-				<div class="result">
-					<div class="avatar avatar--sm avatar--b">AK</div>
-					<div class="result__info"><b>Arjun Kumar</b><small>All-rounder · Madurai · 89 wickets</small></div>
-					<a href="<?php echo $signup; ?>" class="link">View →</a>
-				</div>
-				<div class="result">
-					<div class="avatar avatar--sm avatar--c">AR</div>
-					<div class="result__info"><b>Arjun R</b> <span class="badge-verified">✔</span><small>Bowler · Salem · Govt. Arts College</small></div>
-					<a href="<?php echo $signup; ?>" class="link">View →</a>
-				</div>
-			</div>
+		<div class="disc-grid" data-stagger>
+			<a class="disc-card sr" href="<?php echo $signup; ?>">
+				<span class="disc-card__img">VK<span class="tick"><?php echo cricplayer_icon( 'check' ); // phpcs:ignore ?></span></span>
+				<div><h3>Vignesh K</h3><p>All-rounder • Madurai CC</p><p>124 wickets • 2,110 runs</p></div>
+			</a>
+			<a class="disc-card sr" href="<?php echo $signup; ?>">
+				<span class="disc-card__img disc-card__img--sq" style="color:#0875E8">TT</span>
+				<div><h3>Trichy Tigers vs Salem Kings - Final</h3><p>Tigers won by 14 runs</p></div>
+			</a>
+			<a class="disc-card sr" href="<?php echo $signup; ?>">
+				<span class="disc-card__img disc-card__img--gold"><?php echo cricplayer_icon( 'trophy' ); // phpcs:ignore ?></span>
+				<div><h3>Coimbatore District Trophy</h3><p>16 Teams • Ongoing</p></div>
+			</a>
 		</div>
 	</div>
 </section>
 
-<!-- 5. CTA BANNER -->
-<section class="cta" id="join">
-	<div class="container cta__inner">
-		<h2>Ready to build your cricket profile?</h2>
-		<p>Join players, clubs, schools and colleges already on CricPlayer. It takes under two minutes.</p>
-		<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>">Create Free Profile</a>
+<!-- 5. FINAL CTA -->
+<section class="cta-section" id="join">
+	<div class="container">
+		<div class="cta-card sr">
+			<svg class="cta-waves" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#FD6E00" stroke-opacity=".5" stroke-width="1"><path d="M0 250C150 180 250 330 420 240"/><path d="M0 270C150 200 250 350 420 260"/><path d="M0 290C150 220 250 370 420 280"/><path d="M780 40C900 120 1020 -20 1200 80"/><path d="M780 60C900 140 1020 0 1200 100"/><path d="M780 80C900 160 1020 20 1200 120"/></g></svg>
+			<h2>Bring Your Local Cricket Online.</h2>
+			<p>Create your free player profile or register your club in less than 2 minutes.</p>
+			<div class="cta-actions">
+				<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>">Create Free Profile <span aria-hidden="true">→</span></a>
+				<a class="store-badge" href="<?php echo $app; ?>" aria-label="Download on the App Store"><?php echo cricplayer_icon( 'apple' ); // phpcs:ignore ?></a>
+				<a class="store-badge" href="<?php echo $app; ?>" aria-label="Get it on Google Play"><?php echo cricplayer_icon( 'play' ); // phpcs:ignore ?></a>
+			</div>
+		</div>
 	</div>
 </section>
 

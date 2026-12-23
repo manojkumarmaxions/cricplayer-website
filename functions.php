@@ -134,6 +134,31 @@ function cricplayer_app_url() {
  */
 function cricplayer_icon( $name ) {
 	$icons = array(
+		'edit' => '<path d="M4 20l1-4L16.5 4.5a2.100 2.100 0 0 1 3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'signal' => '<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5.500a9.500 9.500 0 0 0 0 13M19 5.500a9.500 9.500 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'grid' => '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'doc' => '<rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.500 17.500h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'pulse' => '<path d="M3 12h4l2.500-6 4 12 2.500-6H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'list' => '<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'book' => '<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'help' => '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .9-1 1.700M12 17v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'code' => '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'shield' => '<path d="M12 3l7 3v5.500c0 4.500-3 8-7 9.500-4-1.500-7-5-7-9.500V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'bolt' => '<path d="M13 2L4.500 13.500H11L10 22l8.500-11.500H12z" fill="currentColor"/>',
+		'gplay' => '<path d="M4 3.200L12.800 12 4 20.800z" fill="#00C3FF"/><path d="M4 3.200L15.200 9.600 12.800 12z" fill="#32D26B"/><path d="M15.200 9.600L20 12l-4.800 2.400L12.800 12z" fill="#FFD23F"/><path d="M12.800 12l2.400 2.400L4 20.800z" fill="#FF4D4D"/>',
+		'bat'       => '<path d="M14.5 4.5l5 5-8.2 8.2a2.5 2.5 0 0 1-3.5 0l-1.4-1.4a2.5 2.5 0 0 1 0-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 16.5L4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+		'timer'     => '<circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 13.5V9.5M9.5 3h5M18.5 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'users'     => '<circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M16.500 5.600a3 3 0 0 1 0 5.800M18 14.800c1.900.7 3 2.300 3 4.700" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'clipboard' => '<rect x="5" y="4.500" width="14" height="16.500" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 3h6v3.500H9zM9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'check'     => '<path d="M5 12.5l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>',
+		'wifi'      => '<path d="M2 9a15 15 0 0 1 20 0M5.500 12.500a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.400" fill="currentColor"/>',
+		'search'    => '<circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.500 4.500" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'mail'      => '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.500 7l8.500 6.500L20.500 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+		'pin'       => '<path d="M12 22s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.500" fill="currentColor"/>',
+		'x'         => '<path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+		'linkedin'  => '<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.500V17M8 7.500v.01M12 17v-6.500M12 13c0-1.800 1.300-2.800 2.800-2.800S17.500 11.200 17.500 13v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'apple'     => '<path fill="currentColor" d="M16.400 12.600c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.8-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.200.8 1.100 1.700 2.300 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.200.9-1.300 1.300-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.800zM14.200 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.600 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.300z"/>',
+		'play'      => '<path fill="currentColor" d="M4 3.400v17.200c0 .4.400.6.800.4l15-8.600c.3-.2.300-.6 0-.8l-15-8.600c-.4-.2-.8 0-.8.400z"/>',
 		'phone'     => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 		'mobile'    => '<rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="9.5" y="5.5" width="5" height="1.6" rx=".8" fill="currentColor"/>',
 		'home'      => '<path d="M3.5 11.5L12 4l8.5 7.5M6 10v9.500h4.500v-5h3v5H18V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -206,3 +231,14 @@ function cricplayer_menu_item_title( $title, $item, $args = null ) {
 	return $title;
 }
 add_filter( 'nav_menu_item_title', 'cricplayer_menu_item_title', 10, 3 );
+
+/**
+ * Dark App Store / Google Play badge.
+ */
+function cricplayer_store_badge( $store ) {
+	$apple = 'apple' === $store;
+	$icon  = cricplayer_icon( $apple ? 'apple' : 'gplay' );
+	$small = $apple ? __( 'Download on the', 'cricplayer' ) : __( 'GET IT ON', 'cricplayer' );
+	$big   = $apple ? 'App Store' : 'Google Play';
+	return '<a class="store-btn store-btn--' . esc_attr( $store ) . '" href="' . esc_url( cricplayer_app_url() ) . '" aria-label="' . esc_attr( $small . ' ' . $big ) . '">' . $icon . '<span><small>' . esc_html( $small ) . '</small><strong>' . esc_html( $big ) . '</strong></span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}
