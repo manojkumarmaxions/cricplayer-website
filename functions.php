@@ -134,6 +134,8 @@ function cricplayer_app_url() {
  */
 function cricplayer_icon( $name ) {
 	$icons = array(
+		'wifioff' => '<path d="M2 9a15 15 0 0 1 5-3M22 9a15 15 0 0 0-8-3.800M5.500 12.500a10 10 0 0 1 3-2M18.500 12.500a10 10 0 0 0-3.500-2.200M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="19" r="1.300" fill="currentColor"/><path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'star' => '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.800 6.800 19.600l1-5.800L3.500 9.700l5.900-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'clock' => '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.500 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'chat' => '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.500 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'whatsapp' => '<path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.200z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.300 8.500c0 3.300 2.900 6.200 6.200 6.200l1-1.400-2-1-.9.800c-.9-.4-1.900-1.400-2.300-2.300l.8-.9-1-2z" fill="currentColor"/>',
