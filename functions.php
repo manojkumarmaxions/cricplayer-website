@@ -299,3 +299,17 @@ function cricplayer_handle_contact() {
 }
 add_action( 'admin_post_nopriv_cricplayer_contact', 'cricplayer_handle_contact' );
 add_action( 'admin_post_cricplayer_contact', 'cricplayer_handle_contact' );
+
+/**
+ * Favicon / Apple touch icon fallback — used only when no Site Icon is set in the Customizer.
+ */
+function cricplayer_icon_fallback() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$icon = esc_url( get_template_directory_uri() . '/assets/images/logo-mark.png' );
+	echo '<link rel="icon" type="image/png" href="' . $icon . '">' . "\n";
+	echo '<link rel="shortcut icon" type="image/png" href="' . $icon . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . $icon . '">' . "\n";
+}
+add_action( 'wp_head', 'cricplayer_icon_fallback', 2 );
