@@ -8,6 +8,7 @@
 get_header();
 
 $wa_url = 'https://wa.me/917810099449';
+$signup = esc_url( cricplayer_signup_url() );
 $state  = isset( $_GET['enquiry'] ) ? sanitize_key( wp_unslash( $_GET['enquiry'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $notice = '';
 if ( 'sent' === $state ) {
@@ -16,6 +17,21 @@ if ( 'sent' === $state ) {
 	$notice = '<div class="form-note form-note--err" role="alert">' . esc_html__( 'Sorry, something went wrong. Please check the form and try again, or WhatsApp us.', 'cricplayer' ) . '</div>';
 }
 ?>
+<!-- Hero -->
+<section class="contact-hero">
+	<div class="contact-hero__bg" aria-hidden="true"></div>
+	<div class="container contact-hero__inner">
+		<span class="eyebrow-pill reveal" style="--d:0s"><i></i>Contact Us</span>
+		<h1 class="reveal" style="--d:.1s">Let’s Talk <span class="text-orange">Cricket.</span></h1>
+		<p class="reveal" style="--d:.2s">Have a question about live scoring, tournament setup, or club onboarding? Our Trichy team is here to help.</p>
+		<ul class="trust-chips reveal" style="--d:.3s">
+			<li><?php echo cricplayer_icon( 'check' ); // phpcs:ignore ?>Replies within 24 hrs</li>
+			<li><?php echo cricplayer_icon( 'whatsapp' ); // phpcs:ignore ?>WhatsApp Support</li>
+			<li><?php echo cricplayer_icon( 'clock' ); // phpcs:ignore ?>9 AM – 8 PM IST</li>
+		</ul>
+	</div>
+</section>
+
 <section class="contact-page">
 	<div class="container contact-grid">
 
@@ -24,7 +40,7 @@ if ( 'sent' === $state ) {
 			<div class="enquiry-head">
 				<div>
 					<span class="get-pill"><i></i>Get in touch</span>
-					<h1>Send us an <span class="text-orange">Enquiry</span></h1>
+					<h2>Send us an <span class="text-orange">Enquiry</span></h2>
 				</div>
 				<p>Fill out the form and our team will get back to you as soon as possible.</p>
 			</div>
@@ -97,6 +113,21 @@ if ( 'sent' === $state ) {
 
 			<a class="outline-btn" href="<?php echo esc_url( cricplayer_app_url() ); ?>"><?php echo cricplayer_icon( 'download' ); // phpcs:ignore ?><span>Download App</span><?php echo cricplayer_icon( 'chevron' ); // phpcs:ignore ?></a>
 		</aside>
+	</div>
+
+	<!-- CTA banner -->
+	<div class="container">
+		<div class="contact-cta sr">
+			<svg class="cta-waves" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#FD6E00" stroke-opacity=".5" stroke-width="1"><path d="M600 300C720 220 840 330 1200 200"/><path d="M600 320C720 240 840 350 1200 220"/><path d="M640 340C760 260 880 370 1200 240"/><path d="M0 60C120 120 240 0 380 70"/><path d="M0 80C120 140 240 20 380 90"/></g></svg>
+			<div class="contact-cta__text">
+				<h2>Ready to Take Your <span class="text-orange">Club Digital?</span></h2>
+				<p>Create your free player profile or host your next local tournament with offline-ready live scoring.</p>
+			</div>
+			<div class="contact-cta__actions">
+				<a class="btn btn--accent btn--lg" href="<?php echo $signup; ?>">Create Free Profile <span aria-hidden="true">→</span></a>
+				<a class="btn btn--glass-out btn--lg" href="<?php echo esc_url( cricplayer_app_url() ); ?>">Download App <span class="store-icons" aria-hidden="true"><?php echo cricplayer_icon( 'apple' ); // phpcs:ignore ?><?php echo cricplayer_icon( 'play' ); // phpcs:ignore ?></span></a>
+			</div>
+		</div>
 	</div>
 </section>
 
