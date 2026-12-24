@@ -231,4 +231,118 @@
 			});
 		});
 	}
+
+	/* Live Score: filter pills + live search (fade in/out) */
+	var ls = document.querySelector('[data-ls]');
+	if (ls) {
+		var lsCards = Array.prototype.slice.call(ls.querySelectorAll('.m-card'));
+		var lsPills = Array.prototype.slice.call(document.querySelectorAll('.ls-pill'));
+		var lsInput = document.querySelector('[data-ls-search]');
+		var lsEmpty = ls.querySelector('[data-ls-empty]');
+		var lsState = { f: 'live', q: '' };
+		var lsFirst = true;
+
+		function lsMatch(c) {
+			var cats = (c.getAttribute('data-cat') || '').split(' ');
+			var st = c.getAttribute('data-status');
+			var f = lsState.f;
+			var okF = (f === 'live' || f === 'upcoming' || f === 'finished') ? st === f : cats.indexOf(f) > -1;
+			var okQ = !lsState.q || (c.getAttribute('data-search') || '').indexOf(lsState.q) > -1;
+			return okF && okQ;
+		}
+		function lsShow(c) {
+			if (!c.hidden && !c.classList.contains('is-out')) return;
+			clearTimeout(c._t);
+			c.hidden = false;
+			void c.offsetWidth;
+			c.classList.remove('is-out');
+		}
+		function lsHide(c) {
+			if (c.hidden) return;
+			clearTimeout(c._t);
+			if (lsFirst || reduce) { c.hidden = true; return; }
+			c.classList.add('is-out');
+			c._t = setTimeout(function () { c.hidden = true; }, 300);
+		}
+		function lsApply() {
+			var any = false;
+			lsCards.forEach(function (c) {
+				if (lsMatch(c)) { any = true; lsShow(c); } else { lsHide(c); }
+			});
+			if (lsEmpty) lsEmpty.hidden = any;
+		}
+		lsPills.forEach(function (p) {
+			p.addEventListener('click', function () {
+				lsPills.forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+				p.classList.add('is-active');
+				p.setAttribute('aria-pressed', 'true');
+				lsState.f = p.getAttribute('data-filter');
+				lsApply();
+			});
+		});
+		if (lsInput) lsInput.addEventListener('input', function () { lsState.q = lsInput.value.trim().toLowerCase(); lsApply(); });
+		lsApply();
+		lsFirst = false;
+
+		var nb = document.querySelector('[data-notify]');
+		if (nb) nb.addEventListener('click', function () {
+			var on = nb.classList.toggle('is-on');
+			nb.querySelector('span').textContent = on ? 'We’ll notify you' : 'Notify Me';
+		});
+	}
+
+	/* Create Tournament: step 1 validation + inline step preview */
+	var sform = document.querySelector('[data-setup-form]');
+	if (sform) {
+		var steps = Array.prototype.slice.call(document.querySelectorAll('[data-stepper] li'));
+		var note = sform.querySelector('[data-step-note]');
+		function setStep(n) {
+			steps.forEach(function (li, i) {
+				li.classList.toggle('is-active', i === n - 1);
+				li.classList.toggle('is-done', i < n - 1);
+				var b = li.querySelector('button');
+				b.disabled = i >= n;
+			});
+		}
+		steps.forEach(function (li, i) {
+			li.querySelector('button').addEventListener('click', function () {
+				if (li.classList.contains('is-done')) { setStep(i + 1); if (i === 0) note.hidden = true; }
+			});
+		});
+		function fieldCheck(el, msg) {
+			var ok = el.value.trim().length > 1;
+			var fld = el.closest('.field');
+			fld.classList.toggle('has-error', !ok);
+			var m = fld.querySelector('.field__err');
+			if (m) m.textContent = ok ? '' : msg;
+			return ok;
+		}
+		sform.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var n = fieldCheck(sform.elements.t_name, 'Please enter a tournament name.');
+			var c = fieldCheck(sform.elements.t_city, 'Please enter the location or city.');
+			if (!n || !c) {
+				note.className = 'step-note step-note--err';
+				note.textContent = 'Please fix the highlighted fields to continue.';
+				note.hidden = false;
+				(n ? sform.elements.t_city : sform.elements.t_name).focus();
+				return;
+			}
+			var ball = sform.querySelector('input[name="t_ball"]:checked');
+			note.className = 'step-note step-note--ok';
+			note.innerHTML = '';
+			var b = document.createElement('b');
+			b.textContent = sform.elements.t_name.value.trim();
+			note.appendChild(b);
+			note.appendChild(document.createTextNode(' • ' + sform.elements.t_city.value.trim() + ' • ' + sform.elements.t_type.value + ' • ' + sform.elements.t_teams.value + ' • ' + (ball ? ball.value : '') + ' ball. Step 1 is done — next, add your teams and split them into pools.'));
+			note.hidden = false;
+			setStep(2);
+		});
+		['t_name', 't_city'].forEach(function (n) {
+			sform.elements[n].addEventListener('input', function () {
+				var fld = this.closest('.field');
+				if (fld.classList.contains('has-error') && this.value.trim().length > 1) { fld.classList.remove('has-error'); fld.querySelector('.field__err').textContent = ''; }
+			});
+		});
+	}
 })();
