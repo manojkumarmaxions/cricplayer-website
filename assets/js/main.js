@@ -232,6 +232,26 @@
 		});
 	}
 
+		/* KPI count-up on scroll */
+	var kpis = document.querySelectorAll('[data-countup]');
+	if (kpis.length && 'IntersectionObserver' in window && !reduce) {
+		var kfmt = function (v, suf) { return Math.round(v).toLocaleString('en-US') + suf; };
+		var kio = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) {
+				if (!en.isIntersecting) return;
+				var el = en.target, end = parseFloat(el.getAttribute('data-countup')), suf = el.getAttribute('data-suffix') || '', t0 = null;
+				kio.unobserve(el);
+				(function tick(ts) {
+					if (t0 === null) t0 = ts;
+					var p = Math.min((ts - t0) / 1600, 1);
+					el.textContent = kfmt(end * (1 - Math.pow(1 - p, 3)), suf);
+					if (p < 1) requestAnimationFrame(tick); else el.textContent = kfmt(end, suf);
+				})(performance.now());
+			});
+		}, { threshold: 0.4 });
+		kpis.forEach(function (el) { el.textContent = '0' + (el.getAttribute('data-suffix') || ''); kio.observe(el); });
+	}
+
 	/* ===== Live Score: hub + match detail (client-side views, hash routed) ===== */
 	var hubView = document.querySelector('[data-view="hub"]');
 	if (hubView) {
